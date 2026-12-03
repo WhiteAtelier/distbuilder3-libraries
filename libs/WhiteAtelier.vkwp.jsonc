@@ -68,10 +68,17 @@
             "version": "2.5.0",
             "base": "${previous}",
             "steps": {
+                "order": ["download", "configure", "build", "copy_license"],
                 "download": {
                     "hash": "db2335b43d3a14c6642762ce81f7d217fa99fe2b4caddd9d56c4b7b6c1733462"
+                },
+                "copy_license": {
+                    "cmd": "install-file",
+                    "source_file": "src/LICENSE",
+                    "destination_dir": "."
                 }
-            }
+            },
+            "license": "LICENSE"
         },
         {
             "version": "2.5.1",
@@ -79,6 +86,27 @@
             "steps": {
                 "download": {
                     "hash": "9551a880f2283ae451be5051cb54e7cf35a5234fa1131e9afc9a1f294ad2a329"
+                }
+            }
+        },
+        {
+            "version": "2.6.0",
+            "base": "${previous}",
+            "options": {
+                "support_wayland_surface": false
+            },
+            "steps": {
+                "download": {
+                    "hash": "2d6c59e6be74b1e2250d638b7d309bcfbd11b21c31420e69dc2b5d20eef4199d"
+                },
+                "configure": {
+                    "cmd": "cmake-configure",
+                    "args": {
+                        "wayland": {
+                            "condition": "${is_linux}",
+                            "args": ["-DVKWP_SUPPORT_WAYLAND_SURFACE=${options.support_wayland_surface}"]
+                        }
+                    }
                 }
             }
         }

@@ -109,6 +109,15 @@
                     }
                 }
             }
+        },
+        {
+            "version": "2.7.0",
+            "base": "${previous}",
+            "steps": {
+                "download": {
+                    "hash": "190494bf86abe99fb6abdce7a53e5482b31c814454c46210f8a8dd50d69051b6"
+                }
+            }
         }
     ]
 }

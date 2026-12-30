@@ -118,6 +118,15 @@
                     "hash": "190494bf86abe99fb6abdce7a53e5482b31c814454c46210f8a8dd50d69051b6"
                 }
             }
+        },
+        {
+            "version": "2.8.0",
+            "base": "${previous}",
+            "steps": {
+                "download": {
+                    "hash": "248c9003d0e4bbef49de1fd7c54aa9743a626e9c36cb4e1a69685d4a8dfe975e"
+                }
+            }
         }
     ]
 }
